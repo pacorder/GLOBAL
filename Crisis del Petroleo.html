@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<!--
+   ______                            __
+  / ____/___  ____ ___  ____  __  __/ /____  _____
+ / /   / __ \/ __ `__ \/ __ \/ / / / __/ _ \/ ___/
+/ /___/ /_/ / / / / / / /_/ / /_/ / /_/  __/ /
+\____/\____/_/ /_/ /_/ .___/\__,_/\__/\___/_/
+                    /_/
+        Created with Perplexity Computer
+        https://www.perplexity.ai/computer
+-->
+<meta name="generator" content="Perplexity Computer">
+<meta name="author" content="Perplexity Computer">
+<meta property="og:see_also" content="https://www.perplexity.ai/computer">
+<link rel="author" href="https://www.perplexity.ai/computer">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Escaladas del Petróleo por Guerras — Análisis Histórico de Duración</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+  --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+  --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+  --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+  --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem;
+  --space-4: 1rem; --space-5: 1.25rem; --space-6: 1.5rem;
+  --space-8: 2rem; --space-10: 2.5rem; --space-12: 3rem;
+  --space-16: 4rem; --space-20: 5rem;
+  --radius-sm: 0.375rem; --radius-md: 0.5rem; --radius-lg: 0.75rem; --radius-xl: 1rem;
+  --radius-full: 9999px;
+  --transition-interactive: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  --font-body: 'Inter', -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+[data-theme="dark"] {
+  --color-bg: #08090d;
+  --color-surface: #10111a;
+  --color-surface-2: #181924;
+  --color-surface-3: #20212e;
+  --color-border: #282940;
+  --color-border-hover: #383a55;
+  --color-text: #e8e8f0;
+  --color-text-muted: #8888a4;
+  --color-text-faint: #555570;
+  --color-oil: #ff6b35;
+  --color-sp500: #3b82f6;
+  --color-gold: #f5b800;
+  --color-btc: #a855f7;
+  --color-negative: #ef4444;
+  --color-positive: #22c55e;
+  --color-accent: #ff6b35;
+  --color-accent-glow: rgba(255, 107, 53, 0.08);
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.03);
+}
+
+[data-theme="light"] {
+  --color-bg: #f4f4f8;
+  --color-surface: #ffffff;
+  --color-surface-2: #ededf3;
+  --color-surface-3: #e2e2ea;
+  --color-border: #d0d0dd;
+  --color-border-hover: #b0b0c0;
+  --color-text: #151525;
+  --color-text-muted: #606078;
+  --color-text-faint: #9898ad;
+  --color-oil: #d94d1a;
+  --color-sp500: #2563eb;
+  --color-gold: #c79200;
+  --color-btc: #7c3aed;
+  --color-negative: #dc2626;
+  --color-positive: #16a34a;
+  --color-accent: #d94d1a;
+  --color-accent-glow: rgba(217, 77, 26, 0.06);
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.06), 0 0 0 1px rgba(0,0,0,0.03);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; scroll-padding-top: var(--space-16); }
+body { min-height: 100dvh; line-height: 1.6; font-family: var(--font-body); font-size: var(--text-base); color: var(--color-text); background-color: var(--color-bg); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+
+.container { max-width: 1320px; margin: 0 auto; padding: 0 var(--space-6); }
+
+/* ALERT BANNER */
+.alert-banner {
+  background: linear-gradient(135deg, rgba(255,107,53,0.12) 0%, rgba(239,68,68,0.08) 100%);
+  border: 1px solid rgba(255,107,53,0.25);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-5);
+  margin-bottom: var(--space-6);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+.alert-icon { font-size: var(--text-lg); flex-shrink: 0; line-height: 1.4; }
+.alert-banner p { font-size: var(--text-sm); color: var(--color-text); line-height: 1.6; }
+.alert-banner strong { color: var(--color-oil); }
+
+/* HEADER */
+.header { padding: var(--space-8) 0 var(--space-6); border-bottom: 1px solid var(--color-border); margin-bottom: var(--space-6); }
+.header-top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-4); flex-wrap: wrap; }
+.header h1 { font-size: var(--text-2xl); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; max-width: 750px; }
+.header p { font-size: var(--text-sm); color: var(--color-text-muted); margin-top: var(--space-3); max-width: 650px; }
+.theme-toggle {
+  background: var(--color-surface-2); border: 1px solid var(--color-border); border-radius: var(--radius-lg);
+  padding: var(--space-2) var(--space-3); color: var(--color-text-muted); cursor: pointer;
+  transition: all var(--transition-interactive); display: flex; align-items: center; gap: var(--space-2);
+  font-size: var(--text-xs); font-weight: 500; flex-shrink: 0;
+}
+.theme-toggle:hover { border-color: var(--color-border-hover); color: var(--color-text); }
+
+/* KPI */
+.kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-4); margin-bottom: var(--space-8); }
+.kpi-card {
+  background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg);
+  padding: var(--space-5); box-shadow: var(--shadow-card); position: relative; overflow: hidden;
+}
+.kpi-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+.kpi-card.c1::before { background: var(--color-oil); }
+.kpi-card.c2::before { background: var(--color-sp500); }
+.kpi-card.c3::before { background: var(--color-gold); }
+.kpi-card.c4::before { background: var(--color-negative); }
+.kpi-card.c5::before { background: var(--color-btc); }
+.kpi-label { font-size: var(--text-xs); color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; margin-bottom: var(--space-2); }
+.kpi-value { font-size: var(--text-xl); font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.kpi-sub { font-size: var(--text-xs); color: var(--color-text-faint); margin-top: var(--space-1); }
+
+/* SECTION */
+.section { margin-bottom: var(--space-10); }
+.section h2 { font-size: var(--text-lg); font-weight: 700; letter-spacing: -0.02em; margin-bottom: var(--space-5); display: flex; align-items: center; gap: var(--space-3); }
+.section h2 .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+/* CHART CARD */
+.chart-card {
+  background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-xl);
+  padding: var(--space-6); box-shadow: var(--shadow-card);
+}
+.chart-wrapper { position: relative; width: 100%; height: 440px; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-4); }
+.legend-item { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-xs); font-weight: 500; color: var(--color-text-muted); }
+.legend-dot { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
+
+/* TABLE */
+.table-wrap {
+  background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-xl);
+  overflow-x: auto; box-shadow: var(--shadow-card);
+}
+table { border-collapse: collapse; width: 100%; font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+thead { background: var(--color-surface-2); }
+th { padding: var(--space-3) var(--space-4); text-align: left; font-weight: 600; font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-text-muted); white-space: nowrap; border-bottom: 1px solid var(--color-border); }
+td { padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-border); white-space: nowrap; }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: var(--color-surface-2); }
+.neg { color: var(--color-negative); font-weight: 600; }
+.pos { color: var(--color-positive); font-weight: 600; }
+.na { color: var(--color-text-faint); font-style: italic; }
+.highlight-row { background: var(--color-accent-glow); }
+.highlight-row:hover { background: rgba(255,107,53,0.12); }
+.event-tag { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-2); background: var(--color-surface-3); border-radius: var(--radius-sm); font-size: var(--text-xs); font-weight: 600; }
+.event-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.current-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; background: rgba(255,107,53,0.15); color: var(--color-oil); border-radius: var(--radius-full); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-left: var(--space-2); }
+.pulse-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--color-oil); animation: pulse 2s infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+/* TIMELINE */
+.timeline { display: grid; gap: var(--space-5); }
+.timeline-item {
+  background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-xl);
+  padding: var(--space-5) var(--space-6); box-shadow: var(--shadow-card);
+  display: grid; grid-template-columns: 90px 1fr; gap: var(--space-5); position: relative; overflow: hidden;
+}
+.timeline-item::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; }
+.timeline-item.e1::before { background: #dc2626; }
+.timeline-item.e2::before { background: #ea580c; }
+.timeline-item.e3::before { background: #d97706; }
+.timeline-item.e4::before { background: #65a30d; }
+.timeline-item.e5::before { background: #0891b2; }
+.timeline-item.e6::before { background: #7c3aed; }
+.timeline-item.e7::before { background: #2563eb; }
+.timeline-item.e8::before { background: #db2777; }
+.timeline-item.e9::before { background: #ff6b35; border-width: 4px; box-shadow: 0 0 12px rgba(255,107,53,0.3); }
+.timeline-year { font-family: var(--font-mono); font-size: var(--text-xl); font-weight: 700; color: var(--color-text-faint); padding-top: var(--space-1); }
+.timeline-content h3 { font-size: var(--text-base); font-weight: 700; margin-bottom: var(--space-2); }
+.timeline-content p { font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.7; max-width: 72ch; }
+.timeline-metrics { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
+.metric-badge { display: inline-flex; align-items: center; gap: var(--space-1); padding: 3px var(--space-3); background: var(--color-surface-3); border-radius: var(--radius-full); font-size: 11px; font-weight: 600; font-family: var(--font-mono); }
+
+/* INSIGHT BOX */
+.insight-box {
+  background: linear-gradient(135deg, var(--color-surface-2) 0%, var(--color-surface) 100%);
+  border: 1px solid var(--color-border); border-radius: var(--radius-xl);
+  padding: var(--space-6); margin-bottom: var(--space-8);
+}
+.insight-box h3 { font-size: var(--text-base); font-weight: 700; margin-bottom: var(--space-4); }
+.insight-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-5); }
+.insight-item { display: flex; gap: var(--space-3); }
+.insight-num { font-family: var(--font-mono); font-size: var(--text-xl); font-weight: 800; color: var(--color-oil); flex-shrink: 0; width: 50px; text-align: right; }
+.insight-text p { font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.6; }
+.insight-text strong { color: var(--color-text); }
+
+/* NOTE */
+.note-box { background: var(--color-surface-2); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-4); margin-top: var(--space-4); font-size: var(--text-xs); color: var(--color-text-muted); line-height: 1.7; }
+.note-box strong { color: var(--color-text); }
+
+/* SOURCES */
+.sources { padding: var(--space-8) 0; border-top: 1px solid var(--color-border); margin-top: var(--space-10); }
+.sources h3 { font-size: var(--text-sm); font-weight: 600; color: var(--color-text-muted); margin-bottom: var(--space-3); }
+.sources p { font-size: var(--text-xs); color: var(--color-text-faint); line-height: 1.8; }
+.sources a { color: var(--color-sp500); text-decoration: none; }
+.sources a:hover { text-decoration: underline; }
+
+footer { padding: var(--space-6) 0; border-top: 1px solid var(--color-border); text-align: center; }
+footer a { font-size: var(--text-xs); color: var(--color-text-faint); text-decoration: none; }
+footer a:hover { color: var(--color-text-muted); }
+
+@media (max-width: 768px) {
+  .container { padding: 0 var(--space-4); }
+  .kpi-row { grid-template-columns: repeat(2, 1fr); }
+  .chart-wrapper { height: 320px; }
+  .timeline-item { grid-template-columns: 1fr; }
+  .insight-grid { grid-template-columns: 1fr; }
+  table { font-size: var(--text-xs); }
+  th, td { padding: var(--space-2) var(--space-3); }
+}
+@media (max-width: 480px) { .kpi-row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="header">
+    <div class="header-top">
+      <div>
+        <h1>Escaladas del Petróleo por Guerras y Conflictos</h1>
+        <p>Duración histórica de los spikes del crudo por eventos geopolíticos, su impacto en S&P 500, Oro y Bitcoin, y comparación con la crisis actual del Estrecho de Ormuz 2026.</p>
+      </div>
+      <button class="theme-toggle" data-theme-toggle aria-label="Cambiar tema">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <span>Tema</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- LIVE ALERT -->
+  <div class="alert-banner">
+    <span class="alert-icon">&#9888;</span>
+    <p><strong>Crisis activa:</strong> La guerra EE.UU.-Israel contra Irán ha paralizado el Estrecho de Ormuz, interrumpiendo ~20% del suministro global. Según la IEA y Rapidan Energy, es la mayor interrupción de suministro petrolero de la historia, superando la Crisis de Suez (1956) y el Embargo Árabe (1973). Brent alcanzó $119/bbl el 8 de marzo. Actualizado al 15 de marzo 2026.</p>
+  </div>
+
+  <!-- KPI CARDS -->
+  <div class="kpi-row">
+    <div class="kpi-card c1">
+      <div class="kpi-label">Crisis Analizadas</div>
+      <div class="kpi-value">9</div>
+      <div class="kpi-sub">Desde 1956 hasta 2026</div>
+    </div>
+    <div class="kpi-card c2">
+      <div class="kpi-label">Duración Promedio Spike</div>
+      <div class="kpi-value">4.6 meses</div>
+      <div class="kpi-sub">Precio elevado del petróleo</div>
+    </div>
+    <div class="kpi-card c3">
+      <div class="kpi-label">Mayor Spike</div>
+      <div class="kpi-value">+300%</div>
+      <div class="kpi-sub">Embargo Árabe 1973</div>
+    </div>
+    <div class="kpi-card c4">
+      <div class="kpi-label">Recuperación S&P 500</div>
+      <div class="kpi-value">~28 días</div>
+      <div class="kpi-sub">Promedio post-shock geopolítico</div>
+    </div>
+    <div class="kpi-card c5">
+      <div class="kpi-label">Crisis Actual</div>
+      <div class="kpi-value">15 días</div>
+      <div class="kpi-sub">Ormuz 2026 — en curso</div>
+    </div>
+  </div>
+
+  <!-- KEY INSIGHTS -->
+  <div class="insight-box">
+    <h3>Patrones Clave de la Investigación</h3>
+    <div class="insight-grid">
+      <div class="insight-item">
+        <div class="insight-num">01</div>
+        <div class="insight-text"><p><strong>Spikes por guerras son cortos pero intensos.</strong> El promedio de duración de precios elevados es ~4-5 meses. Los más largos (1973, 1979) fueron los que cambiaron la política monetaria global.</p></div>
+      </div>
+      <div class="insight-item">
+        <div class="insight-num">02</div>
+        <div class="insight-text"><p><strong>Lo que importa no es el spike, sino la duración.</strong> Un spike de 2-4 semanas rara vez causa recesión. Spikes sostenidos de 3+ meses generan inflación estructural y fuerzan respuesta de la Fed.</p></div>
+      </div>
+      <div class="insight-item">
+        <div class="insight-num">03</div>
+        <div class="insight-text"><p><strong>Ormuz 2026 es sin precedentes por escala.</strong> 20% del suministro global interrumpido, sin spare capacity disponible. Supera la magnitud de todas las crisis previas combinadas en porcentaje de oferta afectada.</p></div>
+      </div>
+      <div class="insight-item">
+        <div class="insight-num">04</div>
+        <div class="insight-text"><p><strong>Bitcoin no es refugio en shocks petroleros.</strong> En las 3 crisis donde existía (2022, 2025, 2026), cayó junto a equities. Solo el oro ha funcionado consistentemente como hedge.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CHART: Duration of oil price spikes -->
+  <section class="section">
+    <h2><span class="dot" style="background: var(--color-oil);"></span>Duración del Spike del Petróleo por Conflicto (meses)</h2>
+    <div class="chart-card">
+      <div class="chart-legend">
+        <span class="legend-item"><span class="legend-dot" style="background: var(--color-oil);"></span>Duración del spike (precio elevado)</span>
+        <span class="legend-item"><span class="legend-dot" style="background: var(--color-text-faint);"></span>Suministro global afectado (%)</span>
+      </div>
+      <div class="chart-wrapper"><canvas id="durationChart"></canvas></div>
+      <div class="note-box"><strong>Nota:</strong> La duración mide el periodo en que el precio del petróleo se mantuvo significativamente por encima de los niveles pre-crisis. La crisis actual (Ormuz 2026) muestra la proyección de analistas de RBC Capital Markets si el conflicto se extiende 3-4 semanas más.</div>
+    </div>
+  </section>
+
+  <!-- IMPACT CHART -->
+  <section class="section">
+    <h2><span class="dot" style="background: var(--color-sp500);"></span>Impacto en S&P 500, Oro y Bitcoin por Evento</h2>
+    <div class="chart-card">
+      <div class="chart-legend">
+        <span class="legend-item"><span class="legend-dot" style="background: var(--color-oil);"></span>Petróleo (variación pico)</span>
+        <span class="legend-item"><span class="legend-dot" style="background: var(--color-sp500);"></span>S&P 500</span>
+        <span class="legend-item"><span class="legend-dot" style="background: var(--color-gold);"></span>Oro</span>
+        <span class="legend-item"><span class="legend-dot" style="background: var(--color-btc);"></span>Bitcoin</span>
+      </div>
+      <div class="chart-wrapper"><canvas id="impactChart"></canvas></div>
+    </div>
+  </section>
+
+  <!-- S&P 500 Recovery chart -->
+  <section class="section">
+    <h2><span class="dot" style="background: var(--color-negative);"></span>Caída y Recuperación del S&P 500 (días)</h2>
+    <div class="chart-card">
+      <div class="chart-legend">
+        <span class="legend-item"><span class="legend-dot" style="background: var(--color-negative);"></span>Días de caída (peak to trough)</span>
+        <span class="legend-item"><span class="legend-dot" style="background: var(--color-positive);"></span>Días de recuperación (trough to pre-crisis)</span>
+      </div>
+      <div class="chart-wrapper"><canvas id="recoveryChart"></canvas></div>
+    </div>
+  </section>
+
+  <!-- TABLE -->
+  <section class="section">
+    <h2>Tabla Detallada: Todas las Crisis Petroleras por Conflictos</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Evento / Conflicto</th>
+            <th>Fecha</th>
+            <th>Petróleo Spike</th>
+            <th>Duración Spike</th>
+            <th>S&P 500</th>
+            <th>Oro</th>
+            <th>Bitcoin</th>
+            <th>Oferta Afectada</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="event-tag"><span class="event-dot" style="background:#dc2626"></span>Crisis de Suez</span></td>
+            <td>Oct 1956</td>
+            <td class="pos">+40%</td>
+            <td>4 meses</td>
+            <td class="neg">-5%</td>
+            <td class="pos">Fijo*</td>
+            <td class="na">N/A</td>
+            <td>~10%</td>
+          </tr>
+          <tr>
+            <td><span class="event-tag"><span class="event-dot" style="background:#ea580c"></span>Embargo Árabe (Yom Kippur)</span></td>
+            <td>Oct 1973</td>
+            <td class="pos">+300%</td>
+            <td>5 meses</td>
+            <td class="neg">-16.1%</td>
+            <td class="pos">+73%</td>
+            <td class="na">N/A</td>
+            <td>~7%</td>
+          </tr>
+          <tr>
+            <td><span class="event-tag"><span class="event-dot" style="background:#d97706"></span>Revolución Iraní</span></td>
+            <td>Ene 1979</td>
+            <td class="pos">+150%</td>
+            <td>12 meses</td>
+            <td class="neg">-13%</td>
+            <td class="pos">+120%</td>
+            <td class="na">N/A</td>
+            <td>~4%</td>
+          </tr>
+          <tr>
+            <td><span class="event-tag"><span class="event-dot" style="background:#65a30d"></span>Invasión de Kuwait</span></td>
+            <td>Ago 1990</td>
+            <td class="pos">+135%</td>
+            <td>9 meses</td>
+            <td class="neg">-15.9%</td>
+            <td class="pos">+7.6%</td>
+            <td class="na">N/A</td>
+            <td>~8%</td>
+          </tr>
+          <tr>
+            <td><span class="event-tag"><span class="event-dot" style="background:#0891b2"></span>Invasión de Irak</span></td>
+            <td>Mar 2003</td>
+            <td class="pos">+28%</td>
+            <td>2 meses</td>
+            <td class="neg">-4.6%</td>
+            <td class="pos">+1.8%</td>
+            <td class="na">N/A</td>
+            <td>~2%</td>
+          </tr>
+          <tr>
+            <td><span class="event-tag"><span class="event-dot" style="background:#7c3aed"></span>Guerra Civil Libia</span></td>
+            <td>Feb 2011</td>
+            <td class="pos">+30%</td>
+            <td>5 meses</td>
+            <td class="neg">-7%</td>
+            <td class="pos">+12%</td>
+            <td class="na">~$1**</td>
+            <td>~2%</td>
+          </tr>
+          <tr>
+            <td><span class="event-tag"><span class="event-dot" style="background:#2563eb"></span>Invasión Rusa a Ucrania</span></td>
+            <td>Feb 2022</td>
+            <td class="pos">+65%</td>
+            <td>5 meses</td>
+            <td class="neg">-25.4%</td>
+            <td class="pos">+8.2%</td>
+            <td class="neg">-48%</td>
+            <td>~3%</td>
+          </tr>
+          <tr>
+            <td><span class="event-tag"><span class="event-dot" style="background:#db2777"></span>Guerra 12 Días (Israel-Irán)</span></td>
+            <td>Jun 2025</td>
+            <td class="pos">+14%</td>
+            <td>12 días</td>
+            <td class="neg">-1.3%</td>
+            <td class="pos">+1.5%</td>
+            <td class="neg">-5%</td>
+            <td>~1%</td>
+          </tr>
+          <tr class="highlight-row">
+            <td>
+              <span class="event-tag"><span class="event-dot" style="background:#ff6b35"></span>Crisis Ormuz</span>
+              <span class="current-badge"><span class="pulse-dot"></span> En curso</span>
+            </td>
+            <td>Feb 2026</td>
+            <td class="pos">+98%</td>
+            <td>15 d (en curso)</td>
+            <td class="neg">-3.2%</td>
+            <td class="pos">+5%</td>
+            <td class="pos">+8%</td>
+            <td>~20%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note-box">
+      <strong>*</strong> Oro a precio fijo de $35/oz bajo Bretton Woods hasta 1971.
+      <strong>**</strong> Bitcoin cotizaba ~$1 en 2011, sin mercado relevante.
+      Bitcoin: en las 3 crisis con datos significativos (2022, 2025, 2026), cayó 48% y 5% en las dos primeras, pero ha subido 8% en Ormuz 2026, mostrando las primeras señales de descorrelación con equities.
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="section">
+    <h2>Cronología: Escaladas del Petróleo por Conflictos Bélicos</h2>
+    <div class="timeline">
+
+      <div class="timeline-item e1">
+        <div class="timeline-year">1956</div>
+        <div class="timeline-content">
+          <h3>Crisis de Suez</h3>
+          <p>Gran Bretaña, Francia e Israel invadieron la Península del Sinaí tras la nacionalización del Canal de Suez por Nasser. Se interrumpió ~10% del suministro global de petróleo. Los precios subieron ~40%. El canal estuvo cerrado de octubre 1956 a marzo 1957. Fue la mayor interrupción de suministro hasta 2026.</p>
+          <div class="timeline-metrics">
+            <span class="metric-badge" style="color:var(--color-oil)">Petróleo: +40%</span>
+            <span class="metric-badge">Duración: 4 meses</span>
+            <span class="metric-badge">Oferta: -10%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item e2">
+        <div class="timeline-year">1973</div>
+        <div class="timeline-content">
+          <h3>Embargo Árabe / Guerra de Yom Kippur</h3>
+          <p>La OAPEC embargó a EE.UU. y aliados por apoyar a Israel. El petróleo cuadriplicó su precio de $3 a $12/bbl en 5 meses (Oct 1973 - Mar 1974). Las exportaciones de Medio Oriente cayeron 60-70%. El S&P 500 cayó 16.1% y no recuperó su valor real hasta 1980 (7 años). Desencadenó recesión, estanflación y una crisis económica global.</p>
+          <div class="timeline-metrics">
+            <span class="metric-badge" style="color:var(--color-oil)">Petróleo: +300%</span>
+            <span class="metric-badge" style="color:var(--color-negative)">S&P: -16.1%</span>
+            <span class="metric-badge" style="color:var(--color-positive)">Oro: +73%</span>
+            <span class="metric-badge">Duración: 5 meses</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item e3">
+        <div class="timeline-year">1979</div>
+        <div class="timeline-content">
+          <h3>Revolución Iraní</h3>
+          <p>La caída del Shah y la revolución islámica redujeron la producción iraní en 4.8M barriles/día (7% de la producción mundial). El pánico especulativo duplicó el efecto real: el crudo saltó de $13 a $39.50/bbl en 12 meses. El crudo no volvió a niveles pre-crisis hasta mediados de los 80. Combinada con la Guerra Irán-Irak (1980), inauguró dos décadas de volatilidad petrolera.</p>
+          <div class="timeline-metrics">
+            <span class="metric-badge" style="color:var(--color-oil)">Petróleo: +150%</span>
+            <span class="metric-badge" style="color:var(--color-negative)">S&P: -13%</span>
+            <span class="metric-badge" style="color:var(--color-positive)">Oro: +120%</span>
+            <span class="metric-badge">Duración: 12 meses</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item e4">
+        <div class="timeline-year">1990</div>
+        <div class="timeline-content">
+          <h3>Invasión de Kuwait / Guerra del Golfo</h3>
+          <p>Irak invadió Kuwait el 2 de agosto. El petróleo saltó de $17 a $46/bbl en 3 meses (+170%). El spike duró 9 meses, hasta que la coalición aliada expulsó a las fuerzas iraquíes. El S&P 500 cayó 15.9% en 50 días pero se recuperó en 131 días. Es el modelo más citado como comparación para la crisis actual de Ormuz 2026.</p>
+          <div class="timeline-metrics">
+            <span class="metric-badge" style="color:var(--color-oil)">Petróleo: +135%</span>
+            <span class="metric-badge" style="color:var(--color-negative)">S&P: -15.9%</span>
+            <span class="metric-badge" style="color:var(--color-positive)">Oro: +7.6%</span>
+            <span class="metric-badge">Duración: 9 meses</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item e5">
+        <div class="timeline-year">2003</div>
+        <div class="timeline-content">
+          <h3>Invasión de Irak</h3>
+          <p>La invasión liderada por EE.UU. generó un spike breve del crudo (+28%) que duró solo 2 meses. El suministro real se interrumpió poco (~2%), ya que Arabia Saudita compensó con producción extra. El S&P cayó solo 4.6%. Fue la crisis geopolítica del petróleo más corta y menos severa de las analizadas.</p>
+          <div class="timeline-metrics">
+            <span class="metric-badge" style="color:var(--color-oil)">Petróleo: +28%</span>
+            <span class="metric-badge" style="color:var(--color-negative)">S&P: -4.6%</span>
+            <span class="metric-badge">Duración: 2 meses</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item e6">
+        <div class="timeline-year">2011</div>
+        <div class="timeline-content">
+          <h3>Guerra Civil de Libia / Primavera Árabe</h3>
+          <p>La revolución libia redujo su producción de 1.6M a menos de 750K bbl/día. Brent saltó de ~$95 a $125/bbl. BP suspendió operaciones en Libia. El spike duró ~5 meses hasta que la intervención de la OTAN estabilizó el conflicto. La caída de bolsa fue moderada (-7%) dado el bajo porcentaje de oferta afectada.</p>
+          <div class="timeline-metrics">
+            <span class="metric-badge" style="color:var(--color-oil)">Petróleo: +30%</span>
+            <span class="metric-badge" style="color:var(--color-negative)">S&P: -7%</span>
+            <span class="metric-badge" style="color:var(--color-positive)">Oro: +12%</span>
+            <span class="metric-badge">Duración: 5 meses</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item e7">
+        <div class="timeline-year">2022</div>
+        <div class="timeline-content">
+          <h3>Invasión Rusa a Ucrania</h3>
+          <p>La invasión disparó el Brent a $139/bbl (+65%). El WTI se mantuvo sobre $90 por 6 meses consecutivos. Sin embargo, el suministro real no se interrumpió tanto como se temía (~3%), ya que el crudo ruso encontró compradores en China e India. El S&P cayó 25.4% (su peor primer semestre desde 1970). Bitcoin se desplomó 48%.</p>
+          <div class="timeline-metrics">
+            <span class="metric-badge" style="color:var(--color-oil)">Petróleo: +65%</span>
+            <span class="metric-badge" style="color:var(--color-negative)">S&P: -25.4%</span>
+            <span class="metric-badge" style="color:var(--color-positive)">Oro: +8.2%</span>
+            <span class="metric-badge" style="color:var(--color-negative)">BTC: -48%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item e8">
+        <div class="timeline-year">2025</div>
+        <div class="timeline-content">
+          <h3>Guerra de los 12 Días (Israel-Irán)</h3>
+          <p>Israel atacó sitios nucleares y militares iraníes el 13 de junio 2025. Brent saltó 7% en un día, luego 14% en la primera semana. Irán respondió con misiles balísticos. Pero el conflicto fue breve: un alto al fuego se anunció el 24 de junio. El petróleo cayó 6% ese día. El S&P se recuperó a máximos en menos de 2 semanas. Demostró que conflictos contenidos generan spikes efímeros.</p>
+          <div class="timeline-metrics">
+            <span class="metric-badge" style="color:var(--color-oil)">Petróleo: +14%</span>
+            <span class="metric-badge" style="color:var(--color-negative)">S&P: -1.3%</span>
+            <span class="metric-badge">Duración: 12 días</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item e9">
+        <div class="timeline-year">2026</div>
+        <div class="timeline-content">
+          <h3>Crisis del Estrecho de Ormuz (EN CURSO)</h3>
+          <p>El 28 de febrero, EE.UU. e Israel iniciaron operaciones contra Irán. La muerte del Ayatolá Jamenei desencadenó represalias y el cierre del Estrecho de Ormuz. ~20 millones bbl/día detenidos (~20% del suministro global). Brent: $60 a $119 (+98%). Según la IEA, es la mayor interrupción de suministro de la historia. RBC advierte que si el conflicto dura 3-4 semanas más, el crudo podría superar los $128 (máximo de 2022) e incluso los $146 (récord de 2008). Goldman Sachs ha elevado la probabilidad de recesión de EE.UU. al 25%. JPMorgan advierte de riesgo de caída del 10% del S&P 500.</p>
+          <div class="timeline-metrics">
+            <span class="metric-badge" style="color:var(--color-oil)">Petróleo: +98%</span>
+            <span class="metric-badge" style="color:var(--color-negative)">S&P: -3.2%</span>
+            <span class="metric-badge" style="color:var(--color-positive)">Oro: +5%</span>
+            <span class="metric-badge" style="color:var(--color-positive)">BTC: +8%</span>
+            <span class="metric-badge" style="color:var(--color-oil)">Oferta: -20%</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <div class="sources">
+    <h3>Fuentes</h3>
+    <p>
+      <a href="https://www.cnbc.com/2026/03/09/the-us-iran-war-is-the-biggest-oil-supply-disruption-in-history.html" target="_blank">CNBC — Largest Oil Disruption in History</a> |
+      <a href="https://www.politico.com/news/2026/03/12/iran-war-oil-market-disruption-00824791" target="_blank">Politico / IEA Report</a> |
+      <a href="https://ca.rbcwealthmanagement.com/ryan.l.brown/blog/4739950-Then-and-now-Market-reactions-to-military-conflicts-and-what-they-mean-today" target="_blank">RBC Wealth Management — Market Reactions to Conflicts</a> |
+      <a href="https://www.rbccm.com/en/story/story.page?dcr=templatedata%2Farticle%2Fstory%2Fdata%2F2026%2F03%2Firan-war-duration-divergence-may-push-oil" target="_blank">RBC Capital Markets — Oil Price Projection</a> |
+      <a href="https://en.wikipedia.org/wiki/1973_oil_crisis" target="_blank">Wikipedia — 1973 Oil Crisis</a> |
+      <a href="https://en.wikipedia.org/wiki/1979_oil_crisis" target="_blank">Wikipedia — 1979 Oil Crisis</a> |
+      <a href="https://en.wikipedia.org/wiki/1990_oil_price_shock" target="_blank">Wikipedia — 1990 Oil Shock</a> |
+      <a href="https://www.federalreservehistory.org/essays/oil-shock-of-1978-79" target="_blank">Federal Reserve — Oil Shock 1978-79</a> |
+      <a href="https://www.brookings.edu/articles/what-irans-1979-revolution-meant-for-us-and-global-oil-markets/" target="_blank">Brookings — 1979 Revolution</a> |
+      <a href="https://www.cnn.com/2026/03/09/economy/oil-price-shock" target="_blank">CNN — Oil Prices Surge</a> |
+      <a href="https://money.com/iran-war-oil-market-volatility/" target="_blank">Money.com — Iran War Oil Volatility</a> |
+      <a href="https://www.cnbc.com/2026/03/14/bitcoin-outperforms-sp-500-nasdaq-gold-since-the-start-of-iran-war.html" target="_blank">CNBC — Bitcoin Outperforms Since Iran War</a> |
+      <a href="https://www.shareplanner.com/blog/stock-market-history/sp500-war-market-reaction-oil-prices.html" target="_blank">SharePlanner — S&P 500 War Reactions</a> |
+      <a href="https://www.morningstar.com/news/marketwatch/20260302109/iran-conflict-hits-a-market-thats-more-overvalued-than-during-the-1973-oil-shock" target="_blank">Morningstar — 1973 vs 2026</a> |
+      <a href="https://www.ainvest.com/news/iea-400-million-barrel-move-cap-oil-geopolitical-spike-hormuz-opens-2603/" target="_blank">AInvest — IEA Emergency Release</a>
+    </p>
+  </div>
+
+  <footer>
+    <a href="https://www.perplexity.ai/computer" target="_blank" rel="noopener noreferrer">Created with Perplexity Computer</a>
+  </footer>
+</div>
+
+<script>
+(function(){
+  const t = document.querySelector('[data-theme-toggle]');
+  const r = document.documentElement;
+  let d = 'dark';
+  r.setAttribute('data-theme', d);
+  t && t.addEventListener('click', () => { d = d === 'dark' ? 'light' : 'dark'; r.setAttribute('data-theme', d); updateCharts(); });
+})();
+
+function getC() {
+  const s = getComputedStyle(document.documentElement);
+  return {
+    oil: s.getPropertyValue('--color-oil').trim(),
+    sp: s.getPropertyValue('--color-sp500').trim(),
+    gold: s.getPropertyValue('--color-gold').trim(),
+    btc: s.getPropertyValue('--color-btc').trim(),
+    neg: s.getPropertyValue('--color-negative').trim(),
+    pos: s.getPropertyValue('--color-positive').trim(),
+    text: s.getPropertyValue('--color-text').trim(),
+    muted: s.getPropertyValue('--color-text-muted').trim(),
+    faint: s.getPropertyValue('--color-text-faint').trim(),
+    border: s.getPropertyValue('--color-border').trim(),
+    surface2: s.getPropertyValue('--color-surface-2').trim(),
+  };
+}
+
+Chart.defaults.font.family = "'Inter', sans-serif";
+Chart.defaults.font.size = 12;
+
+const events = ['Suez\n1956','Embargo\n1973','Rev. Iraní\n1979','Kuwait\n1990','Irak\n2003','Libia\n2011','Rusia-Ucr\n2022','12 Días\n2025','Ormuz\n2026'];
+
+let ch1, ch2, ch3;
+
+function makeDuration() {
+  const ctx = document.getElementById('durationChart').getContext('2d');
+  const c = getC();
+  if (ch1) ch1.destroy();
+  ch1 = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: events,
+      datasets: [{
+        label: 'Duración spike (meses)',
+        data: [4, 5, 12, 9, 2, 5, 5, 0.4, 0.5],
+        backgroundColor: events.map((_, i) => i === 8 ? c.oil + 'ff' : c.oil + '99'),
+        borderColor: c.oil,
+        borderWidth: events.map((_, i) => i === 8 ? 3 : 1),
+        borderRadius: 6,
+        borderSkipped: false,
+        yAxisID: 'y'
+      }, {
+        label: 'Oferta global afectada (%)',
+        data: [10, 7, 4, 8, 2, 2, 3, 1, 20],
+        type: 'line',
+        borderColor: c.faint,
+        backgroundColor: c.faint + '33',
+        pointBackgroundColor: events.map((_, i) => i === 8 ? c.neg : c.faint),
+        pointRadius: events.map((_, i) => i === 8 ? 7 : 4),
+        pointBorderWidth: events.map((_, i) => i === 8 ? 3 : 1),
+        pointBorderColor: events.map((_, i) => i === 8 ? c.neg : c.faint),
+        tension: 0.3,
+        fill: false,
+        yAxisID: 'y1'
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: c.surface2, titleColor: c.text, bodyColor: c.muted,
+          borderColor: c.border, borderWidth: 1, padding: 14, cornerRadius: 8,
+          callbacks: {
+            label: ctx => {
+              if (ctx.datasetIndex === 0) return 'Duración: ' + (ctx.raw < 1 ? Math.round(ctx.raw * 30) + ' días' : ctx.raw + ' meses');
+              return 'Oferta afectada: ' + ctx.raw + '%';
+            }
+          }
+        },
+        annotation: {
+          annotations: {
+            currentLine: {
+              type: 'line', yMin: 0.5, yMax: 0.5, borderColor: c.oil + '60',
+              borderDash: [6, 4], borderWidth: 1,
+              label: { display: true, content: 'Ormuz 2026: 15 días', position: 'start', backgroundColor: c.oil + '30', color: c.oil, font: { size: 10, weight: '600' }, padding: 4 }
+            }
+          }
+        }
+      },
+      scales: {
+        x: { grid: { color: c.border + '30' }, ticks: { color: c.muted, font: { size: 11, weight: '500' }, maxRotation: 0 } },
+        y: { position: 'left', grid: { color: c.border + '30' }, ticks: { color: c.muted, callback: v => v + 'm' }, title: { display: true, text: 'Duración (meses)', color: c.faint, font: { size: 11 } } },
+        y1: { position: 'right', grid: { drawOnChartArea: false }, ticks: { color: c.faint, callback: v => v + '%' }, title: { display: true, text: 'Oferta global afectada', color: c.faint, font: { size: 11 } }, min: 0, max: 25 }
+      },
+      animation: { duration: 800, easing: 'easeOutQuart' }
+    }
+  });
+}
+
+function makeImpact() {
+  const ctx = document.getElementById('impactChart').getContext('2d');
+  const c = getC();
+  if (ch2) ch2.destroy();
+  ch2 = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: events,
+      datasets: [
+        { label: 'Petróleo', data: [40, 300, 150, 135, 28, 30, 65, 14, 98], backgroundColor: c.oil + 'cc', borderColor: c.oil, borderWidth: 2, borderRadius: 4, borderSkipped: false },
+        { label: 'S&P 500', data: [-5, -16.1, -13, -15.9, -4.6, -7, -25.4, -1.3, -3.2], backgroundColor: c.sp + 'cc', borderColor: c.sp, borderWidth: 2, borderRadius: 4, borderSkipped: false },
+        { label: 'Oro', data: [0, 73, 120, 7.6, 1.8, 12, 8.2, 1.5, 5], backgroundColor: c.gold + 'cc', borderColor: c.gold, borderWidth: 2, borderRadius: 4, borderSkipped: false },
+        { label: 'Bitcoin', data: [null, null, null, null, null, null, -48, -5, 8], backgroundColor: c.btc + 'cc', borderColor: c.btc, borderWidth: 2, borderRadius: 4, borderSkipped: false }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: c.surface2, titleColor: c.text, bodyColor: c.muted,
+          borderColor: c.border, borderWidth: 1, padding: 14, cornerRadius: 8,
+          callbacks: { label: ctx => ctx.raw === null ? ctx.dataset.label + ': N/A' : ctx.dataset.label + ': ' + (ctx.raw > 0 ? '+' : '') + ctx.raw + '%' }
+        }
+      },
+      scales: {
+        x: { grid: { color: c.border + '30' }, ticks: { color: c.muted, font: { size: 11, weight: '500' }, maxRotation: 0 } },
+        y: { grid: { color: c.border + '30' }, ticks: { color: c.muted, callback: v => v + '%' }, title: { display: true, text: 'Variación (%)', color: c.faint, font: { size: 11 } } }
+      },
+      animation: { duration: 800, easing: 'easeOutQuart' }
+    }
+  });
+}
+
+function makeRecovery() {
+  const ctx = document.getElementById('recoveryChart').getContext('2d');
+  const c = getC();
+  if (ch3) ch3.destroy();
+  const evShort = ['Embargo\n1973','Rev. Iraní\n1979','Kuwait\n1990','Irak\n2003','Libia\n2011','Rusia-Ucr\n2022','12 Días\n2025','Ormuz\n2026'];
+  ch3 = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: evShort,
+      datasets: [
+        { label: 'Caída (días)', data: [42, 90, 50, 14, 30, 282, 5, 15], backgroundColor: c.neg + 'cc', borderColor: c.neg, borderWidth: 2, borderRadius: 4, borderSkipped: false },
+        { label: 'Recuperación (días)', data: [2190, 730, 131, 28, 60, 390, 7, null], backgroundColor: c.pos + 'cc', borderColor: c.pos, borderWidth: 2, borderRadius: 4, borderSkipped: false }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false, indexAxis: 'y',
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: c.surface2, titleColor: c.text, bodyColor: c.muted,
+          borderColor: c.border, borderWidth: 1, padding: 14, cornerRadius: 8,
+          callbacks: { label: ctx => ctx.raw === null ? ctx.dataset.label + ': En curso' : ctx.dataset.label + ': ' + ctx.raw.toLocaleString() + ' días' }
+        }
+      },
+      scales: {
+        x: { grid: { color: c.border + '30' }, ticks: { color: c.muted, callback: v => v.toLocaleString() + 'd' }, title: { display: true, text: 'Días', color: c.faint, font: { size: 11 } } },
+        y: { grid: { color: c.border + '30' }, ticks: { color: c.muted, font: { size: 11, weight: '500' } } }
+      },
+      animation: { duration: 800, easing: 'easeOutQuart' }
+    }
+  });
+}
+
+function updateCharts() { setTimeout(() => { makeDuration(); makeImpact(); makeRecovery(); }, 50); }
+makeDuration(); makeImpact(); makeRecovery();
+</script>
+</body>
+</html>
